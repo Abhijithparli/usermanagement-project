@@ -1,0 +1,64 @@
+<%- include('../layouts/header.ejs') %>
+
+<div class="container mt-5">
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white text-center">
+      <h3>Update Profile</h3>
+    </div>
+    <div class="card-body">
+      <% if (message) { %>
+        <div class="alert <% if (message.type === 'success') { %>alert-success<% } else { %>alert-danger<% } %> alert-dismissible fade show" role="alert">
+          <%= message.text %>
+        </div>
+        <script>
+            // Remove the query string from the URL after the message is shown
+            if (window.history.replaceState) {
+                const url = new URL(window.location);
+                url.searchParams.delete('message'); // Remove 'message' query parameter
+                window.history.replaceState(null, '', url);
+            }
+        </script>
+      <% } %>
+
+      <div class="text-center mb-4">
+        <img src="userImages/<%= user.image %>" class="rounded-circle border border-primary" alt="<%= user.image %>" width="150" height="150">
+      </div>
+
+      <form action="" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+        <div class="form-group mb-3">
+          <label for="image" class="form-label">Profile Image</label>
+          <input type="file" class="form-control" id="image" name="image" accept="image/*">
+        </div>
+        <input type="hidden" name="user_id" value="<%= user._id %>">
+        
+        <div class="form-group mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" class="form-control" id="name" name="name" value="<%= user.name %>" placeholder="Enter Name" required>
+          <div class="invalid-feedback">Name is required.</div>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" name="email" value="<%= user.email %>" placeholder="Enter Email" required>
+          <div class="invalid-feedback">Valid email is required.</div>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="phone" class="form-label">Phone</label>
+          <input type="tel" class="form-control" id="phone" name="phone" value="<%= user.phone %>" placeholder="Enter Phone" required>
+          <div class="invalid-feedback">Phone number is required.</div>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-success px-4">Update Profile</button>
+        </div>
+      </form>
+
+      <div class="text-center mt-3">
+        <a href="/home" class="btn btn-secondary">Go Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../layouts/footer.ejs') %>

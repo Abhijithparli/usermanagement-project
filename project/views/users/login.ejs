@@ -1,0 +1,134 @@
+<%- include('../layouts/header.ejs') %>
+
+<style>
+  .form-control:focus {
+    border-color: #212120;
+    box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.25);
+  }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="col-md-6 col-lg-5 col-sm-8">
+    <div class="card shadow-lg border-0">
+      <div class="card-body">
+        <h2 class="text-center text-dark mb-4">User Login</h2>
+
+        <% if (typeof message !== 'undefined' && message) { %>
+        <div class="alert alert-danger text-center"><%= message %></div>
+        <script>
+          // Remove the query string from the URL after the message is shown
+          if (window.history.replaceState) {
+            const url = new URL(window.location);
+            url.searchParams.delete("message"); // Remove 'message' query parameter
+            window.history.replaceState(null, "", url);
+          }
+        </script>
+        <% } %>
+
+        <form action="" method="post" onsubmit="return validateForm();">
+          <div class="form-group mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              name="email"
+              class="form-control"
+              id="log-email"
+              placeholder="Enter your email"
+              onkeyup="validateEmail()"
+              required
+            />
+            <span id="email-error" class="text-danger"></span>
+          </div>
+          <div class="form-group mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              id="log-password"
+              placeholder="Enter your password"
+              onkeyup="validatePassword()"
+              required
+            />
+            <span id="password-error" class="text-danger"></span>
+          </div>
+          <div class="d-grid mt-3">
+            <button type="submit" class="btn btn-dark">Login</button>
+            <span id="submit-error" class="text-danger"></span>
+          </div>
+        </form>
+
+        <!-- Registration Link -->
+        <div class="text-center mt-4">
+          <p class="small">
+            New user? <a href="/register" class="text-primary">Register here</a>
+          </p>
+        </div>
+
+        <!-- Admin Login Link -->
+        <div class="text-center mt-2">
+          <p class="small">
+            Admin? <a href="/admin/login" class="text-primary">Login here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var emailError = document.getElementById("email-error");
+  var passwordError = document.getElementById("password-error");
+  var submitError = document.getElementById("submit-error");
+
+  function validateEmail() {
+    var email = document.getElementById("log-email").value.trim();
+    if (email.length == 0) {
+      emailError.innerHTML = "Email is required";
+      return false;
+    }
+    if (/\s/.test(email)) {
+      emailError.innerHTML = "Email should not contain white spaces";
+      return false;
+    }
+    var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!email.match(emailPattern)) {
+      emailError.innerHTML = "Please enter a valid email address";
+      return false;
+    }
+    emailError.innerHTML =
+      '<i class="fa-solid fa-circle-check text-success"></i>';
+    return true;
+  }
+
+  function validatePassword() {
+    var password = document.getElementById("log-password").value;
+    if (password.length == 0) {
+      passwordError.innerHTML = "Password is required";
+      return false;
+    }
+    if (password.length < 8) {
+      passwordError.innerHTML = "Password must be at least 8 digits long";
+      return false;
+    }
+    passwordError.innerHTML =
+      // '<i class="fa-solid fa-circle-check text-success"></i>';
+      "";
+    return true;
+  }
+
+  function validateForm() {
+    var isEmailValid = validateEmail();
+    var isPasswordValid = validatePassword();
+
+    if (!isEmailValid || !isPasswordValid) {
+      submitError.innerHTML = "Please fix the errors above before submitting";
+      return false;
+    }
+
+    submitError.innerHTML = "";
+    return true;
+  }
+</script>
+
+<%- include('../layouts/footer.ejs') %>

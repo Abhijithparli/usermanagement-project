@@ -1,0 +1,68 @@
+<%- include('../layouts/header.ejs') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="fw-bold">Edit User</h3>
+                </div>
+                <div class="card-body">
+                    <% if (message) { %>
+                        <div class="alert <% if (message.type === 'success') { %>alert-success<% } else { %>alert-danger<% } %> alert-dismissible fade show" role="alert">
+                            <%= message.text %>
+                        </div>
+                    <% } %>
+                    <form action="" method="post" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="name" 
+                                name="name" 
+                                value="<%= user.name %>" 
+                                placeholder="Enter your name" 
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input 
+                                type="email" 
+                                class="form-control" 
+                                id="email" 
+                                name="email" 
+                                value="<%= user.email %>" 
+                                placeholder="Enter your email" 
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="phone" 
+                                name="phone" 
+                                value="<%= user.phone %>" 
+                                placeholder="Enter your phone" 
+                                required>
+                        </div>
+                        <input type="hidden" name="id" value="<%= user._id %>">
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-block">
+                                Update User
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="/admin/Dashboard" class="btn btn-secondary">
+                        Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../layouts/footer.ejs') %>

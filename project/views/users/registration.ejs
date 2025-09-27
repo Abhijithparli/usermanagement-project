@@ -1,0 +1,260 @@
+<%- include('../layouts/header.ejs') -%>
+
+<style>
+  .form-control:focus {
+    border-color: #212120;
+    box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.25);
+  }
+</style>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-dark text-white text-center">
+          <h3 class="mb-0">User Registration</h3>
+        </div>
+
+        <div class="container-fluid">
+          <% if (message) { %>
+            <div class="alert 
+                        <%= message.type === 'error' ? 'alert-danger' : 
+                            message.type === 'success' ? 'alert-success' : 'alert-info' %> mt-3">
+              <%= message.text %>
+            </div>
+          <script>
+            // Remove the query string from the URL after the message is shown
+            if (window.history.replaceState) {
+              const url = new URL(window.location);
+              url.searchParams.delete("message"); // Remove 'message' query parameter
+              window.history.replaceState(null, "", url);
+            }
+          </script>
+          <% } %>
+        </div>
+
+        <div class="card-body p-4">
+          <form
+            action="/register"
+            method="post"
+            enctype="multipart/form-data"
+            onsubmit="return validateForm()"
+          >
+            <!-- Name Field -->
+            <div class="form-group mb-3">
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                onkeyup="validateName()"
+                required
+              />
+              <span id="name-error" class="text-danger"></span>
+            </div>
+            <!-- Email Field -->
+            <div class="form-group mb-3">
+              <input
+                type="text"
+                class="form-control"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                onkeyup="validateEmail()"
+                required
+              />
+              <span id="email-error" class="text-danger"></span>
+            </div>
+            <!-- Phone Field -->
+            <div class="form-group mb-3">
+              <input
+                type="text"
+                class="form-control"
+                id="phone"
+                name="phone"
+                placeholder="Enter your number"
+                onkeyup="validatePhone()"
+                required
+              />
+              <span id="phone-error" class="text-danger"></span>
+            </div>
+            <!-- Image Upload Field -->
+            <div class="form-group mb-3">
+              <input type="file" class="form-control" name="image" required />
+            </div>
+            <!-- Password Field -->
+            <div class="form-group mb-3">
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                onkeyup="validatePassword()"
+                required
+              />
+              <span id="password-error" class="text-danger"></span>
+            </div>
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <input
+                type="submit"
+                class="btn btn-dark btn-block"
+                value="Register"
+              />
+              <span id="submit-error" class="text-danger"></span>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center">
+          <small class="text-muted"
+            >Already have an account?
+            <a href="/login" class="text-primary">Login here</a></small
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function validateName() {
+  var name = document.getElementById("name").value.trim();
+  var nameError = document.getElementById("name-error");
+
+  // Check if name is too short
+  if (name.length < 3) {
+    nameError.innerHTML = "Name must be at least 3 characters long";
+    return false;
+  }
+
+  // Check if name contains numbers
+  if (/\d/.test(name)) {
+    nameError.innerHTML = "Name should not contain numbers";
+    return false;
+  }
+
+  // Check if name contains invalid characters or sequences
+  if (/[^a-zA-Z\s'-]/.test(name) || /[-_]{2,}/.test(name)) {
+    nameError.innerHTML = "Name contains invalid characters or sequences";
+    return false;
+  }
+
+  nameError.innerHTML = '<i class="fa-solid fa-circle-check text-success"></i>';
+  return true;
+}
+
+
+function validateEmail() {
+    var email = document.getElementById("email").value.trim();
+    var emailError = document.getElementById("email-error");
+
+    emailError.innerHTML = "";
+
+    if (email.length === 0) {
+        emailError.innerHTML = "Email is required";
+        return false;
+    }
+
+    if (/\s/.test(email)) {
+        emailError.innerHTML = "Email should not contain white spaces";
+        return false;
+    }
+
+    var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(?:\.[a-zA-Z]{2,})?$/;
+    if (!email.match(emailPattern)) {
+        emailError.innerHTML = "Email is invalid";
+        return false;
+    }
+
+    emailError.innerHTML = '<i class="fa-solid fa-circle-check text-success"></i>';
+    return true;
+}
+
+
+  function validatePhone() {
+    var phone = document.getElementById("phone").value.trim();
+    var phoneError = document.getElementById("phone-error");
+    if (phone.length === 0) {
+      phoneError.innerHTML = "phone number is required";
+      return false;
+    }
+    var phonePattern = /^[0-9]{10}$/;
+    if (!phone.match(phonePattern)) {
+      phoneError.innerHTML = "phone number must be 10 digits long";
+      return false;
+    }
+    phoneError.innerHTML = '<i class="fa-solid fa-circle-check text-success"></i>';
+    return true;
+  }
+
+  function validatePassword() {
+    var password = document.getElementById("password").value;
+    var passwordError = document.getElementById("password-error");
+
+    // Clear any previous error messages
+    passwordError.innerHTML = "";
+
+    // Check if the password is empty
+    if (password.length === 0) {
+        passwordError.innerHTML = "Password is required";
+        return false;
+    }
+
+    // Ensure the password is at least 8 characters long
+    if (password.length < 8) {
+        passwordError.innerHTML = "Password must be at least 8 characters long";
+        return false;
+    }
+
+    // Ensure the password contains at least one lowercase letter
+    if (!/[a-z]/.test(password)) {
+        passwordError.innerHTML = "Password must contain at least one lowercase letter";
+        return false;
+    }
+
+    // Ensure the password contains at least one uppercase letter
+    if (!/[A-Z]/.test(password)) {
+        passwordError.innerHTML = "Password must contain at least one uppercase letter";
+        return false;
+    }
+
+    // Ensure the password contains at least one digit
+    if (!/\d/.test(password)) {
+        passwordError.innerHTML = "Password must contain at least one number";
+        return false;
+    }
+
+    // Ensure the password contains at least one special character
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+        passwordError.innerHTML = "Password must contain at least one special character";
+        return false;
+    }
+
+    // If the password meets all criteria, show a success icon
+    passwordError.innerHTML = '<i class="fa-solid fa-circle-check text-success"></i>';
+    return true;
+}
+
+
+
+  function validateForm() {
+    var isNameValid = validateName();
+    var isEmailValid = validateEmail();
+    var isPhoneValid = validatePhone();
+    var isPasswordValid = validatePassword();
+
+    if (!isNameValid || !isEmailValid || !isPhoneValid || !isPasswordValid) {
+      document.getElementById("submit-error").innerHTML =
+        "Please fix the errors above before submitting";
+      return false;
+    }
+
+    document.getElementById("submit-error").innerHTML = "";
+    return true;
+  }
+</script>
+
+
+<%- include('../layouts/footer.ejs') -%>
